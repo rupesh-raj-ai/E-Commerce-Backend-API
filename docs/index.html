@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopKart - E-Commerce Store (Demo Preview)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" onclick="showView('shop')">Shop<span>Kart</span></div>
+    <nav class="nav">
+      <button id="nav-shop" class="nav-btn active" onclick="showView('shop')">Shop</button>
+      <button id="nav-cart" class="nav-btn" onclick="showView('cart')">Cart <span id="cart-count" class="badge">0</span></button>
+      <button id="nav-orders" class="nav-btn" onclick="showView('orders')">My Orders</button>
+      <button id="nav-admin" class="nav-btn hidden" onclick="showView('admin')">Admin</button>
+    </nav>
+    <div class="auth-area">
+      <span id="user-label" class="user-label"></span>
+      <button id="auth-btn" class="btn btn-outline" onclick="onAuthButton()">Login</button>
+    </div>
+  </header>
+
+  <div id="demo-banner" class="demo-banner hidden">
+    Demo preview — data stays in your browser. Run the Node.js server for the real backend. Try admin@demo.com (any password) for the admin view.
+  </div>
+
+  <main id="main">
+    <section id="view-shop" class="view">
+      <div class="filters">
+        <input id="f-q" type="search" placeholder="Search products..." oninput="loadProducts()" />
+        <select id="f-category" onchange="loadProducts()"><option value="">All categories</option></select>
+        <input id="f-min" type="number" min="0" placeholder="Min ₹" oninput="loadProducts()" />
+        <input id="f-max" type="number" min="0" placeholder="Max ₹" oninput="loadProducts()" />
+      </div>
+      <div id="product-grid" class="grid"></div>
+    </section>
+
+    <section id="view-cart" class="view hidden">
+      <h2>Your Cart</h2>
+      <div id="cart-empty" class="empty hidden">Your cart is empty.</div>
+      <table id="cart-table" class="table hidden">
+        <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th><th></th></tr></thead>
+        <tbody id="cart-body"></tbody>
+      </table>
+      <div id="cart-footer" class="cart-footer hidden">
+        <div class="cart-total">Total: <strong id="cart-total">₹0</strong></div>
+        <button class="btn btn-primary" onclick="placeOrder()">Place Order</button>
+      </div>
+    </section>
+
+    <section id="view-orders" class="view hidden">
+      <h2>My Orders</h2>
+      <div id="orders-empty" class="empty hidden">No orders yet.</div>
+      <div id="orders-list"></div>
+    </section>
+
+    <section id="view-admin" class="view hidden">
+      <h2>Admin Panel</h2>
+      <div class="admin-cols">
+        <div class="card">
+          <h3 id="product-form-title">Add Product</h3>
+          <input id="p-id" type="hidden" />
+          <input id="p-name" placeholder="Name" />
+          <input id="p-category" placeholder="Category" />
+          <input id="p-price" type="number" min="0" placeholder="Price ₹" />
+          <input id="p-stock" type="number" min="0" placeholder="Stock" />
+          <input id="p-image" placeholder="Image URL" />
+          <textarea id="p-desc" placeholder="Description" rows="2"></textarea>
+          <div class="row">
+            <button class="btn btn-primary" onclick="saveProduct()">Save</button>
+            <button class="btn btn-outline" onclick="resetProductForm()">Clear</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Products</h3>
+          <div id="admin-products"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>All Orders</h3>
+        <div id="admin-orders"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeAuth()">×</button>
+      <div class="tabs">
+        <button id="tab-login" class="tab active" onclick="switchTab('login')">Login</button>
+        <button id="tab-register" class="tab" onclick="switchTab('register')">Register</button>
+      </div>
+      <div id="form-login">
+        <input id="login-email" type="email" placeholder="Email" />
+        <input id="login-password" type="password" placeholder="Password" />
+        <button class="btn btn-primary full" onclick="doLogin()">Login</button>
+      </div>
+      <div id="form-register" class="hidden">
+        <input id="reg-name" placeholder="Name" />
+        <input id="reg-email" type="email" placeholder="Email" />
+        <input id="reg-password" type="password" placeholder="Password (min 6 chars)" />
+        <button class="btn btn-primary full" onclick="doRegister()">Create Account</button>
+      </div>
+      <div id="auth-error" class="error"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="demo-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

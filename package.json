@@ -1,0 +1,25 @@
+{
+  "name": "ecommerce-backend-api",
+  "version": "1.0.0",
+  "description": "E-Commerce Backend API with JWT auth, product management, cart and orders",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "seed": "node src/seed.js",
+    "test": "node --test test/api.test.js"
+  },
+  "keywords": [
+    "ecommerce",
+    "api",
+    "express",
+    "jwt",
+    "sqlite"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3"
+  }
+}
